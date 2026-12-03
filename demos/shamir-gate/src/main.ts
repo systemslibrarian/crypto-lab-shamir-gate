@@ -74,10 +74,9 @@ interface GateState {
   genT: number; // threshold actually used at the last generation
   shares: Array<{ x: bigint; y: bigint }>;
   prime: bigint;
-  submittedCount: number;
 }
 
-const gate: GateState = { n: 5, t: 3, genT: 3, generatedByteLength: 0, shares: [], prime: 257n, submittedCount: 0 };
+const gate: GateState = { n: 5, t: 3, genT: 3, generatedByteLength: 0, shares: [], prime: 257n };
 
 function updateLock(submitted: number, threshold: number): void {
   const svg = el('lock-svg');
@@ -114,6 +113,16 @@ function initGateTab(): void {
   const nSlider = el<HTMLInputElement>('gate-n');
   const tVal = el('gate-t-val');
   const nVal = el('gate-n-val');
+  let splitRequest = 0;
+
+  function updateGateProgress(submitted: number): void {
+    const issued = gate.shares.length;
+    updateLock(submitted, issued ? gate.genT : gate.t);
+    updateSlots(issued || gate.n, submitted);
+    el('gate-active-split').textContent = issued
+      ? `Issued split: ${gate.genT} of ${issued} shares.`
+      : 'No split issued yet. The lock previews the next threshold.';
+  }
 
   function clearGateResult(): void {
     const result = el('gate-result');
@@ -128,10 +137,7 @@ function initGateTab(): void {
     tVal.textContent = String(gate.t);
     nVal.textContent = String(gate.n);
     nSlider.min = String(gate.t);
-    clearGateResult();
-    gate.submittedCount = 0;
-    updateLock(0, gate.t);
-    updateSlots(gate.n, 0);
+    if (gate.shares.length === 0) updateGateProgress(0);
   };
 
   tSlider.addEventListener('input', syncSliders);
@@ -140,20 +146,19 @@ function initGateTab(): void {
 
   el('gate-generate').addEventListener('click', async () => {
     const secretText = el<HTMLInputElement>('gate-secret').value || 'My Secret';
-    gate.t = parseInt(tSlider.value);
-    gate.n = parseInt(nSlider.value);
+    const { t, n } = gate;
+    const request = ++splitRequest;
 
     try {
       const { value: secretInt, prime } = secretToInt(secretText);
-      const { shares, coefficients } = await generateShares(secretInt, gate.t, gate.n, prime);
+      const { shares, coefficients } = await generateShares(secretInt, t, n, prime);
+      if (request !== splitRequest) return;
       gate.generatedByteLength = new TextEncoder().encode(secretText).length;
       gate.prime = prime;
       gate.shares = shares;
-      gate.genT = gate.t;
+      gate.genT = t;
       clearGateResult();
-      gate.submittedCount = 0;
-      updateLock(0, gate.t);
-      updateSlots(gate.n, 0);
+      updateGateProgress(0);
 
       const list = el('gate-shares-list');
       list.innerHTML = '';
@@ -180,24 +185,23 @@ function initGateTab(): void {
       // t shares still reconstruct either way.
       let degree = coefficients.length - 1;
       while (degree > 0 && coefficients[degree] === 0n) degree--;
-      const maxDegree = gate.t - 1;
+      const maxDegree = t - 1;
       const coeffStr = coefficients.map((c, i) => i === 0 ? `${c}` : `${c}x${i > 1 ? `^${i}` : ''}`).join(' + ');
       el('gate-meta').innerHTML = `
         Prime used: <span>p = ${prime}</span><br>
         Secret as integer: <span>${secretInt}</span><br>
         Polynomial degree: <span>${degree}</span> (bound: at most threshold - 1 = ${maxDegree})${
           degree < maxDegree
-            ? ` &mdash; the x<sup>${maxDegree}</sup> coefficient was drawn as 0. That is allowed and harmless: coefficients are uniform over the whole field, any ${gate.t} shares still reconstruct, and ${gate.t - 1} shares still reveal nothing.`
+            ? ` &mdash; the x<sup>${maxDegree}</sup> coefficient was drawn as 0. That is allowed and harmless: coefficients are uniform over the whole field, any ${t} shares still reconstruct, and ${t - 1} shares add no information beyond the public field.`
             : ''
         }<br>
         f(x) = <span>${coeffStr}</span> (mod p)
       `;
       el('gate-meta').style.display = 'block';
     } catch (e: unknown) {
+      if (request !== splitRequest) return;
       gate.shares = [];
-      gate.submittedCount = 0;
-      updateLock(0, gate.t);
-      updateSlots(gate.n, 0);
+      updateGateProgress(0);
       el('gate-meta').style.display = 'none';
       el('gate-shares-display').style.display = 'none';
       showResult('gate-result', `Split could not be generated: ${(e as Error).message}`, 'error');
@@ -206,9 +210,7 @@ function initGateTab(): void {
 
   el('gate-shares-input').addEventListener('input', () => {
     clearGateResult();
-    gate.submittedCount = 0;
-    updateLock(0, gate.shares.length ? gate.genT : gate.t);
-    updateSlots(gate.shares.length || gate.n, 0);
+    updateGateProgress(0);
   });
 
   el('gate-reconstruct').addEventListener('click', () => {
@@ -216,9 +218,7 @@ function initGateTab(): void {
     // lock kept the previous run's 🔓 UNLOCKED verdict on screen right beside a
     // failure message — the headline contradicting the result box.
     const failReconstruct = (message: string): void => {
-      gate.submittedCount = 0;
-      updateLock(0, gate.genT);
-      updateSlots(gate.n, 0);
+      updateGateProgress(0);
       showResult('gate-result', message, 'error');
     };
 
@@ -240,9 +240,7 @@ function initGateTab(): void {
       }
       const secret = reconstructSecret(parsed.map(s => ({ x: s.x, y: s.y })), p);
       const text = intToSecret(secret, parsed.length >= gate.genT ? gate.generatedByteLength : 0);
-      gate.submittedCount = parsed.length;
-      updateLock(gate.submittedCount, gate.genT);
-      updateSlots(gate.shares.length, gate.submittedCount);
+      updateGateProgress(parsed.length);
 
       // A sub-threshold interpolation is one candidate, even when it happens to match.
       if (parsed.length < gate.genT) {
@@ -250,7 +248,7 @@ function initGateTab(): void {
           'gate-result',
           `✗ Below threshold: ${parsed.length} of ${gate.genT} shares. ` +
           `Interpolation yields "${text}" (integer: ${secret}). These shares cannot determine whether this candidate is the secret. ` +
-          `Every possible secret is equally consistent with these shares. Add more shares.`,
+          `Given the public field, these shares add no information about the secret. Add more shares.`,
           'error'
         );
       } else {
@@ -266,7 +264,7 @@ function initGateTab(): void {
     question: 'You hold 2 of the 3 required shares and click Reconstruct. What happens?',
     options: ['The exact secret appears', 'One candidate appears, but the shares cannot identify the secret', 'An error: not enough shares'],
     correct: 1,
-    explain: 'With two distinct shares, interpolation returns one candidate. It can match by chance. Every possible secret fits those same shares.',
+    explain: 'With two distinct shares, interpolation returns one candidate. It can match by chance. In a fixed field, these shares fit a polynomial for every possible field element.',
   }));
 }
 
@@ -699,7 +697,7 @@ function initAesTab(): void {
   sync();
 
   el('aes-generate').addEventListener('click', async () => {
-    const message = (el<HTMLInputElement>('aes-message').value || 'Top secret document').trim();
+    const message = el<HTMLInputElement>('aes-message').value || 'Top secret document';
     vault.t = parseInt(tSlider.value);
     vault.n = parseInt(nSlider.value);
     vault.genT = vault.t;
@@ -890,12 +888,12 @@ function getLessonSteps(): LessonStep[] {
       title: '5 · Try fewer than t shares',
       body: `With only <b>2</b> of the 3 required shares, interpolation still returns a number —
         here it produces <b>${below}</b>, which is <i>not</i> 42. Worse, nothing flags it as wrong.
-        Below the threshold every secret in [0, 256] is equally consistent with what you hold.`,
+        In this fixed field the shares fit every candidate in [0, 256]. If some candidates were more plausible beforehand, they remain so.`,
       predict: {
         question: 'Do 2 of these shares reveal more about the secret than 1 share does?',
         options: ['Yes — each share narrows it down', 'No — until you reach t, you learn nothing'],
         correct: 1,
-        explain: 'This is the heart of the theorem. Any set of t−1 or fewer shares is consistent with every possible secret, so additional sub-threshold shares add zero information.',
+        explain: 'This is the heart of the theorem. With a fixed public field and uniform coefficients, fewer than t shares add no information about the secret.',
       },
     },
     {
@@ -1115,7 +1113,7 @@ function renderShell(): void {
   </div>
   <aside class="cl-hero-why" aria-label="Why it matters">
     <span class="cl-hero-why-label">WHY IT MATTERS</span>
-    <p class="cl-hero-why-text">No single keyholder can leak or lose the secret, and any t trustees can recover it. That trade-off underpins crypto-wallet custody, root-key escrow, and quorum access controls where fewer than t shares reveal nothing at all.</p>
+    <p class="cl-hero-why-text">Any t valid, available shares can recover the secret, so a t-of-n split tolerates n−t missing shares. Below threshold, the shares add no information once the field is fixed. The Gate chooses a public prime based on the entered value, so the prime reveals its encoded size range.</p>
   </aside>
 </header>
 
@@ -1159,6 +1157,7 @@ function renderShell(): void {
           </svg>
           <div id="lock-label" class="lock-label locked">🔒 LOCKED</div>
           <div id="lock-progress" class="progress-line" role="status" aria-live="polite">Shares collected: <span>0</span> / 3 needed</div>
+          <div id="gate-active-split" class="progress-line" role="status"></div>
           <div class="share-slots" id="share-slots"></div>
         </div>
       </div>
@@ -1166,21 +1165,21 @@ function renderShell(): void {
       <div class="panel">
         <h3>Configure &amp; Generate</h3>
         <div class="field-group">
-          <label for="gate-t">Threshold (t):</label>
+          <label for="gate-t">Next split threshold (t):</label>
           <div class="slider-row">
             <input type="range" id="gate-t" min="2" max="10" value="3">
             <span class="slider-val" id="gate-t-val">3</span>
           </div>
         </div>
         <div class="field-group">
-          <label for="gate-n">Total shares (n):</label>
+          <label for="gate-n">Next split total shares (n):</label>
           <div class="slider-row">
             <input type="range" id="gate-n" min="3" max="15" value="5">
             <span class="slider-val" id="gate-n-val">5</span>
           </div>
         </div>
         <div class="field-group">
-          <label for="gate-secret">Secret:</label>
+          <label for="gate-secret">Secret for next split:</label>
           <input type="text" id="gate-secret" value="My Secret" placeholder="Enter secret text">
         </div>
         <button class="btn-primary" id="gate-generate" type="button">Generate Shares</button>
@@ -1266,7 +1265,7 @@ function renderShell(): void {
   <!-- ── TAB 3: SECURITY PROOF ── -->
   <div class="tab-panel" id="tab-proof" role="tabpanel" aria-labelledby="btn-proof" tabindex="0">
     <div class="proof-setup">
-      <h2>Why t-1 Shares Reveal Nothing</h2>
+      <h2>Privacy Below Threshold in a Fixed Field</h2>
       <p style="color:var(--text-dim);margin-bottom:1rem">
         Threshold: t = 3. Attacker observes 2 shares (= t-1).<br>
         Known shares: <b style="color:var(--gold)">(1, 75)</b> and <b style="color:var(--gold)">(2, 140)</b>. Prime: p = 257.
@@ -1281,7 +1280,7 @@ function renderShell(): void {
         Note the "at most". For S = 10 the fit is f(x) = 10 + 65x — degree 1, because its x²
         coefficient works out to 0. The generator on the Gate tab draws <em>every</em> non-constant
         coefficient uniformly from [0, p), 0 included, so that polynomial is an ordinary output and
-        S = 10 is exactly as likely as any other secret. A generator that forced the leading
+        the shares leave the prior plausibility of S = 10 unchanged. A generator that forced the leading
         coefficient nonzero "so the degree is exactly t−1" could never produce it — which would let
         a holder of these two shares rule S = 10 out, and would make the sentence above false for 1
         of the 257 secrets. Perfect secrecy is an all-257-or-nothing claim, so this demo does not
@@ -1436,10 +1435,10 @@ function renderShell(): void {
          'Shamir underlies FROST — a threshold signature scheme where any t-of-n signers can produce a valid Ed25519 signature without any single party holding the private key. Used in cryptocurrency wallets and decentralized key management.',
          '→ See crypto-lab-frost-threshold'],
         ['02', 'Hardware Security Modules (HSMs)',
-         'Enterprise HSMs (Thales, nCipher) use Shamir to split the HSM master key across multiple administrators. Requires t admins to be physically present to initialize or restore the HSM.',
+         'IANA’s root DNSSEC ceremony requires a quorum of officer credentials to activate the signing key inside its HSM. The activation credentials authorize use of the key.',
          ''],
-        ['03', 'Certificate Authority Key Ceremonies',
-         'Major CAs (including root CAs trusted by browsers) split their root private key using Shamir. Key ceremonies require multiple key holders in a secure facility to reconstruct the CA key.',
+        ['03', 'Backups in the Root DNSSEC Ceremony',
+         'IANA’s ceremony separately uses threshold shares of the Storage Master Key or Domain Key that protects signing-key backups. The signing key is an application key held in the HSM.',
          ''],
         ['04', 'Cryptocurrency Cold Storage',
          'Bitcoin multisig is NOT secret sharing: an m-of-n OP_CHECKMULTISIG output (BIP 11) is redeemed by m separate ECDSA signatures from m separate keys, and no key is ever split or reassembled. The genuine Shamir use here is seed backup — SLIP-0039, “Shamir’s Secret-Sharing for Mnemonic Codes”, splits a BIP-32 master secret into shares so no single backup location holds the whole thing.',
@@ -1468,6 +1467,7 @@ function renderShell(): void {
       <h3>Sources &amp; standards</h3>
       <ul>
         <li>Adi Shamir, "How to Share a Secret," <i>Communications of the ACM</i> 22(11), 1979.</li>
+        <li><a href="https://www.iana.org/dnssec/procedures/ksk-operator/KSK_Key_Management_Policy_v3.7.pdf#page=8">IANA Root Zone KSK Operator Key Management Policy</a>, §§5.8–5.10.</li>
         <li>G. R. Blakley, "Safeguarding Cryptographic Keys," AFIPS 1979 (independent, geometric scheme).</li>
         <li>RFC 9591 — The Flexible Round-Optimized Schnorr Threshold (FROST) signature scheme, 2024.</li>
         <li>NIST SP 800-38D — Galois/Counter Mode (GCM) for authenticated encryption.</li>

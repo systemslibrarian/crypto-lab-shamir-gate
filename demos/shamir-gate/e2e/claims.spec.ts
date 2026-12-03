@@ -210,7 +210,7 @@ test('gate: below the threshold the page prints a possible secret even when it e
   const result = await text(page, '#gate-result');
   expect(result).toContain(`✗ Below threshold: ${t - 1} of ${t} shares`);
   expect(result).toContain('cannot determine whether this candidate is the secret');
-  expect(result).toContain('Every possible secret is equally consistent');
+  expect(result).toContain('Given the public field, these shares add no information about the secret');
 
   // The printed value is the genuine sub-threshold interpolation — and it is
   // equal to the secret for this draw. The available shares cannot certify that.
@@ -226,6 +226,28 @@ test('gate: below the threshold the page prints a possible secret even when it e
     `Vault locked — ${t - 1} of ${t} shares collected`,
   );
   await expect(page.locator('#share-slots .share-slot.filled')).toHaveCount(t - 1);
+});
+
+test('gate: draft settings preserve the issued quorum and a recovered result reflows at 320 px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 900 });
+  await page.locator('#btn-gate').click();
+  const secret = 'school-notice-2482-catalog-brief';
+  await page.locator('#gate-secret').fill(secret);
+  await page.locator('#gate-generate').click();
+  await expect(page.locator('#gate-active-split')).toHaveText('Issued split: 3 of 5 shares.');
+  const issued = await gateShares(page);
+  await page.locator('#gate-t').fill('4');
+  await expect(page.locator('#gate-t-val')).toHaveText('4');
+  await expect(page.locator('#gate-active-split')).toHaveText('Issued split: 3 of 5 shares.');
+  await expect(page.locator('#lock-progress')).toHaveText('Shares collected: 0 / 3 needed');
+  await page.locator('#gate-shares-input').fill(issued.slice(0, 3).join('\n'));
+  await page.locator('#gate-reconstruct').click();
+  await expect(page.locator('#gate-result')).toContainText(secret);
+  await expect(page.locator('#lock-progress')).toHaveText('Shares collected: 3 / 3 needed');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await page.locator('#gate-generate').click();
+  await expect(page.locator('#gate-active-split')).toHaveText('Issued split: 4 of 5 shares.');
+  await expect(page.locator('#gate-result')).toBeEmpty();
 });
 
 test('a new split retires the previous result and old shares cannot unlock it', async ({ page }) => {
@@ -520,7 +542,8 @@ test('aes vault: the shares reconstruct the key it displayed, and t of them decr
   page,
 }) => {
   await page.locator('#btn-aes').click();
-  await page.locator('#aes-message').fill('launch at dawn');
+  const message = '\uFEFF café 📖 ';
+  await page.locator('#aes-message').fill(message);
   await page.locator('#aes-generate').click();
   await expect(page.locator('#aes-step2-result')).toBeVisible();
 
@@ -549,14 +572,14 @@ test('aes vault: the shares reconstruct the key it displayed, and t of them decr
   const cipherPanel = await text(page, '#aes-cipher-display');
   const iv = capture(cipherPanel, /IV: ([0-9a-f]+)/, 'IV');
   expect(iv).toHaveLength(24);
-  // 14 plaintext bytes + the 16-byte GCM tag, as hex.
+  // Exact UTF-8 plaintext bytes plus the 16-byte GCM tag, as hex.
   const cipherHex = capture(cipherPanel, /CIPHERTEXT: ([0-9a-f]+)/, 'ciphertext');
-  expect(cipherHex.length).toBe(2 * ('launch at dawn'.length + 16));
+  expect(cipherHex.length).toBe(2 * (new TextEncoder().encode(message).length + 16));
 
   await page.locator('#aes-shares-input').fill(serialized.slice(0, t).join('\n'));
   await page.locator('#aes-decrypt').click();
   await expect(page.locator('#aes-result')).toHaveClass(/success/);
-  expect(await text(page, '#aes-result')).toBe('✓ Decrypted: "launch at dawn"');
+  expect(await page.locator('#aes-result').textContent()).toBe(`✓ Decrypted: "${message}"`);
 });
 
 test('aes vault: every failure path names its cause and returns no plaintext', async ({ page }) => {

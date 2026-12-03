@@ -417,6 +417,9 @@ button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
   font-size: .85rem;
   display: none;
 }
+#gate-result, #aes-result { overflow-wrap: anywhere; }
+#aes-result { white-space: pre-wrap; }
+
 .result-box.success {
   display: block;
   background: rgba(0,255,136,.07);

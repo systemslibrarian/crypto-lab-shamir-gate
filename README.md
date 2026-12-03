@@ -4,9 +4,9 @@
 
 Browser-based Shamir's Secret Sharing demo covering the complete protocol:
 polynomial construction over GF(p), Lagrange interpolation with step-by-step
-visualization, information-theoretic security proof (t-1 shares reveal zero
-information), AES-256-GCM encryption with split key, and real-world deployments
-in HSMs, FROST threshold signatures, and CA key ceremonies.
+visualization, information-theoretic privacy in a fixed public field, and AES-256-GCM
+encryption with a split key. It also explains quorum roles in HSM operations
+and points to FROST threshold signatures.
 
 All arithmetic uses BigInt over a prime field. No floating point approximations.
 The polynomial visualization shows what under-threshold shares actually mean —
@@ -32,7 +32,7 @@ digital XOR comparison separate from transparency stacking.
 
 **[systemslibrarian.github.io/crypto-lab-shamir-gate](https://systemslibrarian.github.io/crypto-lab-shamir-gate/)**
 
-Build a `t`-of-`n` split over a prime field, watch the polynomial and Lagrange interpolation reconstruct the secret from any `t` shares, and see why `t-1` shares reveal nothing — the visualizer shows multiple polynomials consistent with the same under-threshold shares, each pointing to a different secret. A worked example also splits an AES-256 key and re-encrypts once enough shares are combined.
+Build a `t`-of-`n` split over a prime field, watch the polynomial and Lagrange interpolation reconstruct the secret from any `t` valid shares, and see why `t-1` shares add no information in the fixed-field demonstration. The Gate chooses the public prime from the encoded input, so the prime reveals a size range. A worked example also splits an AES-256 key and decrypts once enough valid shares are combined.
 
 In the Gate, a sub-threshold interpolation gives one possible secret. It can equal the original by chance. The classroom vault checks submitted shares against its current generated split before displaying a recovery. Standalone Shamir shares carry no such provenance check.
 
@@ -50,7 +50,7 @@ In the Gate, a sub-threshold interpolation gives one possible secret. It can equ
 
 ## Real-World Usage
 
-- **HSM and CA root-key ceremonies** — `M`-of-`N` custodians hold shares of a master/root key (e.g., the DNSSEC root KSK ceremony).
+- **Root DNSSEC ceremony** — [IANA’s policy §§5.8–5.10](https://www.iana.org/dnssec/procedures/ksk-operator/KSK_Key_Management_Policy_v3.7.pdf#page=8) describes a quorum of HSM activation credentials and shares of backup protection keys. The signing key itself is a separate application key.
 - **Threshold signatures and MPC wallets** — FROST, GG20, and custody platforms split signing keys so no single party can sign alone.
 - **HashiCorp Vault unseal keys** — Vault uses Shamir to split its master key across operators by default.
 - **Key escrow, backup, and recovery** — high-assurance systems shard a secret so recovery needs a quorum, not any one administrator.

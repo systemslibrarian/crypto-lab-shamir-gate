@@ -103,7 +103,7 @@ export async function aesDecrypt(
     cryptoKey,
     toArrayBuffer(fromHex(ciphertext))
   );
-  return new TextDecoder().decode(decrypted);
+  return new TextDecoder('utf-8', { ignoreBOM: true }).decode(decrypted);
 }
 
 /**
