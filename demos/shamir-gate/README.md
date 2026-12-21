@@ -125,3 +125,15 @@ This demo is one module in the **Crypto-Lab** collection at [systemslibrarian.gi
 ---
 
 *Whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31*
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **Shamir secret sharing.** Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612-613. [doi:10.1145/359168.359176](https://doi.org/10.1145/359168.359176). Original publication of the threshold sharing construction used in the lab.
+- **GCM authenticated encryption.** Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). The GCM specification for the encrypted record layer.
+- **FROST protocol comparison.** D. Connolly, C. Komlo, I. Goldberg, C. A. Wood. The Flexible Round-Optimized Schnorr Threshold (FROST) Protocol for Two-Round Schnorr Signatures. RFC 9591, RFC Editor, 2024. [doi:10.17487/RFC9591](https://doi.org/10.17487/RFC9591). The separate threshold-signature specification referenced by the lab’s protocol comparison.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

@@ -1,0 +1,26 @@
+[
+  {
+    "label": "Shamir secret sharing",
+    "citation": "Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612-613.",
+    "doi": "10.1145/359168.359176",
+    "catalogId": "CL3920",
+    "checkedUtc": "2026-12-21",
+    "note": "Original publication of the threshold sharing construction used in the lab."
+  },
+  {
+    "label": "GCM authenticated encryption",
+    "citation": "Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007.",
+    "doi": "10.6028/NIST.SP.800-38D",
+    "catalogId": "CL11469",
+    "checkedUtc": "2026-12-21",
+    "note": "The GCM specification for the encrypted record layer."
+  },
+  {
+    "label": "FROST protocol comparison",
+    "citation": "D. Connolly, C. Komlo, I. Goldberg, C. A. Wood. The Flexible Round-Optimized Schnorr Threshold (FROST) Protocol for Two-Round Schnorr Signatures. RFC 9591, RFC Editor, 2024.",
+    "doi": "10.17487/RFC9591",
+    "catalogId": "CL18622",
+    "checkedUtc": "2026-12-21",
+    "note": "The separate threshold-signature specification referenced by the lab’s protocol comparison."
+  }
+]
