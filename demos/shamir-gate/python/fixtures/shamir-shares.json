@@ -1,0 +1,500 @@
+{
+  "source": "Values for the Shamir Gate Challenge. The split over p = 2^31 - 1 uses fixed coefficients chosen once; the p = 257 rows are the Security Proof tab's shares (1, 75) and (2, 140); the secp256k1 rows are the published 2-of-3 test vector of RFC 9591, Appendix E.5 (group_secret_key, share_polynomial_coefficients[1], P1 to P3 participant_share, big-endian hex) with the group order from RFC 9591, Section 6.5.",
+  "computed_with": "An independent Python 3 script outside this repository: every polynomial is found by Gauss-Jordan elimination of the Vandermonde system mod p and evaluated term by term. It uses no Lagrange formula and imports neither src/ nor python/. It also checks that every RFC 9591 share equals s + a1 * x mod n and that each pair of them solves to the group secret key.",
+  "p": 2147483647,
+  "t": 3,
+  "n": 5,
+  "coefficients": [
+    1306224743,
+    1782301297,
+    902387915
+  ],
+  "shares": [
+    "1:1843430308:2147483647",
+    "2:2037928056:2147483647",
+    "3:1889717987:2147483647",
+    "4:1398800101:2147483647",
+    "5:565174398:2147483647"
+  ],
+  "two_secrets": {
+    "shares": [
+      "2:2037928056:2147483647",
+      "5:565174398:2147483647"
+    ],
+    "missing_x": 3,
+    "secret_a": 4096,
+    "secret_b": 2000000000,
+    "share_a": "3:1721465387:2147483647",
+    "share_b": "3:32976018:2147483647",
+    "real_missing_share": "3:1889717987:2147483647",
+    "line_share": "3:1547010170:2147483647",
+    "line_secret": 872280181
+  },
+  "reconstruct": {
+    "shares": [
+      "1:1843430308:2147483647",
+      "3:1889717987:2147483647",
+      "4:1398800101:2147483647"
+    ],
+    "secret": 1306224743,
+    "first_two_only": 746544645
+  },
+  "decisions": {
+    "note": "The same answers judged by the page and by the kit, against the two_secrets and reconstruct deals above. An error ends the game before any judgement.",
+    "two_secrets": [
+      {
+        "answer": [
+          "3:1721465387:2147483647",
+          "3:32976018:2147483647"
+        ],
+        "outcome": "win",
+        "title": "Both secrets fit the same two shares"
+      },
+      {
+        "answer": [
+          "003:0001721465387:2147483647",
+          "3:32976018:2147483647"
+        ],
+        "outcome": "win",
+        "title": "Both secrets fit the same two shares"
+      },
+      {
+        "answer": [
+          "3:000000000000000000000000000000000000000001721465387:2147483647",
+          "3:32976018:2147483647"
+        ],
+        "outcome": "win",
+        "title": "Both secrets fit the same two shares"
+      },
+      {
+        "answer": [
+          "3:32976018:2147483647",
+          "3:1721465387:2147483647"
+        ],
+        "outcome": "loss",
+        "title": "The two shares are swapped"
+      },
+      {
+        "answer": [
+          "0:4096:2147483647",
+          "0:2000000000:2147483647"
+        ],
+        "outcome": "loss",
+        "title": "Share A is not the missing share"
+      },
+      {
+        "answer": [
+          "2147483647:4096:2147483647",
+          "3:32976018:2147483647"
+        ],
+        "outcome": "loss",
+        "title": "Share A is not the missing share"
+      },
+      {
+        "answer": [
+          "2147483650:1721465387:2147483647",
+          "3:32976018:2147483647"
+        ],
+        "outcome": "loss",
+        "title": "Share A is not the missing share"
+      },
+      {
+        "answer": [
+          "2147483649:1721465387:2147483647",
+          "3:32976018:2147483647"
+        ],
+        "outcome": "loss",
+        "title": "Share A is not the missing share"
+      },
+      {
+        "answer": [
+          "4:1721465387:2147483647",
+          "3:32976018:2147483647"
+        ],
+        "outcome": "loss",
+        "title": "Share A is not the missing share"
+      },
+      {
+        "answer": [
+          "2:2037928056:2147483647",
+          "3:32976018:2147483647"
+        ],
+        "outcome": "loss",
+        "title": "Share A repeats a shareholder"
+      },
+      {
+        "answer": [
+          "02:2037928056:2147483659",
+          "3:32976018:2147483647"
+        ],
+        "outcome": "loss",
+        "title": "Share A repeats a shareholder"
+      },
+      {
+        "answer": [
+          "3:1721465387:2147483659",
+          "3:32976018:2147483647"
+        ],
+        "outcome": "loss",
+        "title": "Share A is from another split"
+      },
+      {
+        "answer": [
+          "3:3868949034:2147483647",
+          "3:32976018:2147483647"
+        ],
+        "outcome": "loss",
+        "title": "Share A is outside the field"
+      },
+      {
+        "answer": [
+          "3:1721465387:2147483647",
+          "3:32976018:257"
+        ],
+        "outcome": "loss",
+        "title": "Share B is from another split"
+      },
+      {
+        "answer": [
+          "3:1721465387:2147483647",
+          "3:0:2147483647"
+        ],
+        "outcome": "loss",
+        "title": "Share B gives a different secret"
+      },
+      {
+        "answer": [
+          "3:0:2147483647",
+          "3:0:2147483647"
+        ],
+        "outcome": "loss",
+        "title": "Share A gives a different secret"
+      },
+      {
+        "answer": [
+          "3:1547010170:2147483647",
+          "3:1547010170:2147483647"
+        ],
+        "outcome": "loss",
+        "title": "Share A gives a different secret"
+      },
+      {
+        "answer": [
+          "3:1889717987:2147483647",
+          "3:32976018:2147483647"
+        ],
+        "outcome": "loss",
+        "title": "Share A gives a different secret"
+      },
+      {
+        "answer": [
+          "3:1721465387:2147483647"
+        ],
+        "outcome": "error"
+      },
+      {
+        "answer": [
+          "3:1721465387:2147483647",
+          "3:32976018:2147483647",
+          "3:32976018:2147483647"
+        ],
+        "outcome": "error"
+      },
+      {
+        "answer": [],
+        "outcome": "error"
+      },
+      {
+        "answer": "3:1721465387:2147483647",
+        "outcome": "error"
+      },
+      {
+        "answer": null,
+        "outcome": "error"
+      },
+      {
+        "answer": {
+          "a": "3:1721465387:2147483647",
+          "b": "3:32976018:2147483647"
+        },
+        "outcome": "error"
+      },
+      {
+        "answer": [
+          3,
+          4
+        ],
+        "outcome": "error"
+      },
+      {
+        "answer": [
+          null,
+          "3:32976018:2147483647"
+        ],
+        "outcome": "error"
+      },
+      {
+        "answer": [
+          "3: 1721465387:2147483647",
+          "3:32976018:2147483647"
+        ],
+        "outcome": "error"
+      },
+      {
+        "answer": [
+          "+3:1721465387:2147483647",
+          "3:32976018:2147483647"
+        ],
+        "outcome": "error"
+      },
+      {
+        "answer": [
+          "-3:1721465387:2147483647",
+          "3:32976018:2147483647"
+        ],
+        "outcome": "error"
+      },
+      {
+        "answer": [
+          "3:1721465387:2147483647\n",
+          "3:32976018:2147483647"
+        ],
+        "outcome": "error"
+      },
+      {
+        "answer": [
+          "3:1721465387",
+          "3:32976018:2147483647"
+        ],
+        "outcome": "error"
+      },
+      {
+        "answer": [
+          "3:1721465387:2147483647:2147483647",
+          "3:32976018:2147483647"
+        ],
+        "outcome": "error"
+      },
+      {
+        "answer": [
+          "0x3:1721465387:2147483647",
+          "3:32976018:2147483647"
+        ],
+        "outcome": "error"
+      },
+      {
+        "answer": [
+          "3:0000000000000000000000000000000000000000001721465387:2147483647",
+          "3:32976018:2147483647"
+        ],
+        "outcome": "error"
+      },
+      {
+        "answer": [
+          "\uff13:1:2147483647",
+          "3:32976018:2147483647"
+        ],
+        "outcome": "error"
+      }
+    ],
+    "reconstruct": [
+      {
+        "answer": 1306224743,
+        "outcome": "win",
+        "title": "Secret reconstructed"
+      },
+      {
+        "answer": 1306224743.0,
+        "outcome": "win",
+        "title": "Secret reconstructed"
+      },
+      {
+        "answer": 3453708390,
+        "outcome": "loss",
+        "title": "Not a number in the field"
+      },
+      {
+        "answer": -1,
+        "outcome": "loss",
+        "title": "Not a number in the field"
+      },
+      {
+        "answer": 746544645,
+        "outcome": "loss",
+        "title": "Not the secret"
+      },
+      {
+        "answer": 0,
+        "outcome": "loss",
+        "title": "Not the secret"
+      },
+      {
+        "answer": "1306224743",
+        "outcome": "error"
+      },
+      {
+        "answer": true,
+        "outcome": "error"
+      },
+      {
+        "answer": 1.5,
+        "outcome": "error"
+      },
+      {
+        "answer": [
+          1306224743
+        ],
+        "outcome": "error"
+      },
+      {
+        "answer": null,
+        "outcome": "error"
+      },
+      {
+        "answer": 9007199254740992,
+        "outcome": "error"
+      },
+      {
+        "answer": {
+          "secret": 1306224743
+        },
+        "outcome": "error"
+      }
+    ]
+  },
+  "security_proof_257": {
+    "p": 257,
+    "shares": [
+      "1:75:257",
+      "2:140:257"
+    ],
+    "fits": [
+      {
+        "secret": 0,
+        "coefficients": [
+          0,
+          80,
+          252
+        ],
+        "share_at_3": "3:195:257"
+      },
+      {
+        "secret": 10,
+        "coefficients": [
+          10,
+          65,
+          0
+        ],
+        "share_at_3": "3:205:257"
+      },
+      {
+        "secret": 42,
+        "coefficients": [
+          42,
+          17,
+          16
+        ],
+        "share_at_3": "3:237:257"
+      },
+      {
+        "secret": 200,
+        "coefficients": [
+          200,
+          37,
+          95
+        ],
+        "share_at_3": "3:138:257"
+      }
+    ]
+  },
+  "rfc9591_e5_secp256k1": {
+    "order_hex": "fffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141",
+    "group_secret_key": "0d004150d27c3bf2a42f312683d35fac7394b1e9e318249c1bfe7f0795a83114",
+    "coefficient_1": "fbf85eadae3058ea14f19148bb72b45e4399c0b16028acaf0395c9b03c823579",
+    "participant_shares": {
+      "1": "08f89ffe80ac94dcb920c26f3f46140bfc7f95b493f8310f5fc1ea2b01f4254c",
+      "2": "04f0feac2edcedc6ce1253b7fab8c86b856a797f44d83d82a385554e6e401984",
+      "3": "00e95d59dd0d46b0e303e500b62b7ccb0e555d49f5b849f5e748c071da8c0dbc"
+    }
+  },
+  "error_messages_note": "Refusals that the page and the kit must word alike, for answers of two-secrets. The page counts the length of a text in UTF-16 code units, so one character outside the Basic Multilingual Plane counts twice.",
+  "error_messages": [
+    {
+      "answer": [
+        null,
+        "3:32976018:2147483647"
+      ],
+      "message": "Share A must be a text (str) such as \"3:123:2147483647\", but it is None."
+    },
+    {
+      "answer": [
+        true,
+        "3:32976018:2147483647"
+      ],
+      "message": "Share A must be a text (str) such as \"3:123:2147483647\", but it is True or False."
+    },
+    {
+      "answer": [
+        7,
+        "3:32976018:2147483647"
+      ],
+      "message": "Share A must be a text (str) such as \"3:123:2147483647\", but it is a number."
+    },
+    {
+      "answer": [
+        2.5,
+        "3:32976018:2147483647"
+      ],
+      "message": "Share A must be a text (str) such as \"3:123:2147483647\", but it is a number."
+    },
+    {
+      "answer": [
+        [
+          "3:1:2147483647"
+        ],
+        "3:32976018:2147483647"
+      ],
+      "message": "Share A must be a text (str) such as \"3:123:2147483647\", but it is a list."
+    },
+    {
+      "answer": [
+        {
+          "x": 3
+        },
+        "3:32976018:2147483647"
+      ],
+      "message": "Share A must be a text (str) such as \"3:123:2147483647\", but it is a dictionary."
+    },
+    {
+      "answer": [
+        "3:32976018:2147483647",
+        null
+      ],
+      "message": "Share B must be a text (str) such as \"3:123:2147483647\", but it is None."
+    },
+    {
+      "answer": [
+        "1:00000000000000000000000000000000000000000000000000000000000:1\ud83d\ude00",
+        "3:32976018:2147483647"
+      ],
+      "message": "Share A has 65 characters, but a share has at most 64."
+    },
+    {
+      "answer": [
+        "3:1:2147483647 ",
+        "3:32976018:2147483647"
+      ],
+      "message": "Share A must look like the shares you hold: x:y:p, three whole numbers in decimal joined by colons, with no spaces or signs."
+    },
+    {
+      "answer": [
+        "3:1:2147483647"
+      ],
+      "message": "forge(oracle) must return exactly two shares, [share_a, share_b], but the list has 1."
+    },
+    {
+      "answer": "3:1:2147483647",
+      "message": "forge(oracle) must return a list of two shares in square brackets, [share_a, share_b], each a text such as \"3:123:2147483647\"."
+    }
+  ]
+}

@@ -26,6 +26,10 @@ transparencies reconstruct with Boolean OR. The exhibit exhaustively proves equa
 the complete labeled one-share block distributions; it does not use appearance or
 per-subpixel marginals as a substitute for that proof.
 
+The last tab, **Challenge**, is an exercise in Python that runs in the page. Students write the
+missing third share that makes two shares fit any secret the game names, then reconstruct a
+secret from three shares with Lagrange interpolation, and measure both over fresh splits.
+
 ## When to Use It
 
 - **Distributed key custody** — split a backup protection key across parties for organizational escrow.
@@ -40,7 +44,7 @@ per-subpixel marginals as a substitute for that proof.
 
 [**systemslibrarian.github.io/crypto-lab-shamir-gate/**](https://systemslibrarian.github.io/crypto-lab-shamir-gate/)
 
-Nine interactive tabs:
+Ten interactive tabs:
 
 1. **Lesson** — a guided eight-step arc (encode → field → polynomial → shares → fail below threshold → reconstruct → split a key → limits) with "predict before reveal" checkpoints.
 2. **The Gate** — choose a *t-of-n* threshold, split a text secret into share strings, and reconstruct it. Below *t*, interpolation still returns a candidate. It may match the secret by coincidence, and it does not unlock the Gate.
@@ -51,6 +55,7 @@ Nine interactive tabs:
 7. **Failure Lab** — trigger eight deliberate failures (duplicate x, mixed splits, malformed input, sub-threshold, oversized secret, corrupted digit, wrong IV, wrong key share) and see each classified as *formatting*, *mathematical*, *cryptographic*, or *operational*.
 8. **Real World** — where SSS is deployed (FROST/RFC 9591, HSMs, CA ceremonies, cold storage, two-person rules, MPC) plus a Sources & standards list.
 9. **Adi Shamir** — a short profile of the *S* in RSA.
+10. **Challenge** — write Python in the page: fit two named secrets to the same two shares by writing the missing third share, then reconstruct a secret from three shares. Every game is a fresh 3-of-5 split. See [Challenge](#challenge-two-shares-fit-any-secret-three-shares-give-it) below.
 
 ## How to Run Locally
 
@@ -59,7 +64,7 @@ git clone https://github.com/systemslibrarian/crypto-lab-shamir-gate.git
 cd crypto-lab-shamir-gate/demos/shamir-gate
 npm install
 npm run dev        # start the dev server
-npm test           # run the GF(p) + AES test suite
+npm test           # the Python kit tests, then the GF(p) + AES unit suite
 npm run build      # typecheck, then build for production
 npm run test:e2e   # Playwright: functional claims + WCAG 2.1 AA gate
 npm run test:mutations # 14 visual-sharing mutations, each killed by a named test
@@ -85,7 +90,7 @@ share bit matrices, independently recompute every same/complement relation and O
 cell, derive weights and contrast, enumerate the visible distribution table, exercise all
 three controls, and prove stale results retire when the source or size changes.
 
-The unit suite (73 tests) verifies the field arithmetic, the share round-trip across
+The unit suite (76 tests besides the Challenge's 10) verifies the field arithmetic, the share round-trip across
 **every** t-subset of n, the threshold theorem (for any candidate secret a consistent
 polynomial through the t-1 shares exists), the end-to-end AES key-split → reconstruct →
 decrypt flow (`math`/`crypto` specs), the share-validation failure taxonomy (`shares`
@@ -104,6 +109,60 @@ observed kills: eleven are tests in the `visual` spec and three are the smoke te
 generates, reconstructs and retires stale results. It runs in `deploy.yml` ahead of the
 build and uploads `mutation-evidence.json`. Measured on 2026-10-27: 14 of 14 caught.
 `node scripts/visual-mutations.mjs "<name>"` replays one.
+
+## Challenge: two shares fit any secret, three shares give it
+
+The Challenge tab (also opened by `#challenge`) runs student Python in the page with Pyodide.
+Every game deals a fresh 3-of-5 split with the lab's own `generateShares` over the field of
+whole numbers mod p = 2147483647 (2^31 − 1, one of the lab's field primes), with the secret and
+both coefficients drawn by `crypto.getRandomValues`. Shares are the Gate's own texts `x:y:p`,
+for x = 1 to 5. A program reads the game with `oracle.info()`, which is free, up to 8 times per
+game, and returns one answer. Answers are judged with the lab's own `parseShareLine`,
+`validateShareSet` and `reconstructSecret`.
+
+- **Fit two different secrets to the same two shares**, `def forge(oracle) -> list[str]`.
+  `oracle.info()` gives `t`, `n`, `p`, two shares, `missing_x` (a shareholder whose share the
+  program does not hold, drawn at random) and two different random secrets, `secret_a` and
+  `secret_b`. The program returns `[share_a, share_b]`. It wins when each returned share names p,
+  sits at x = missing_x, has a value from 0 to p − 1, and with the two shares it holds
+  reconstructs to its own secret. Each of these four conditions is checked, explained and
+  tested on its own; a share at x = 0 (the secret itself) or a value y + p is a loss, not a win.
+- **Reconstruct the secret from three shares**, `def recover(oracle) -> int`. `oracle.info()`
+  gives `t`, `n`, `p` and three shares of randomly chosen shareholders. The program wins when it
+  returns the secret.
+
+A wrong return type, a malformed share (only digits and two colons, at most 64 characters), an
+argument to `info()` or a ninth call ends the game as an error, never as a win. The page and the
+kit decide a shared table of 48 answers in `python/fixtures/shamir-shares.json` alike, and word
+11 refusals from the same file alike.
+
+Predicted results, from the algebra rather than from runs: both worked programs win every game.
+Both starters win nothing (two equal shares give one secret; returning 0 is the secret one game
+in p). The control of the first exercise leaves out the point (0, secret) and returns two equal
+shares, so it wins nothing. The control of the second exercise uses only two of the three
+shares; the line through them meets x = 0 at secret − a₂·x₁·x₂, the secret only when a₂ = 0, one
+game in p. Nothing is broken here: the first exercise shows why two shares give no information
+about the secret, and why plain shares need a check of where they came from (the Gate accepts
+only the shares it issued; verifiable secret sharing checks each share against a commitment).
+
+The take-home kit in [`python/`](python/) (also offered on the page as
+`shamir-gate-python-kit.zip`) plays the same two games with the Python standard library:
+`python3 run_game.py starters/two_secrets.py`. Its fixture comes from an independent script
+(Gauss–Jordan elimination of the Vandermonde system, no Lagrange formula) and includes the
+published 2-of-3 test vector of RFC 9591, Appendix E.5. Sources: RFC 9591, Section 4.2 and
+Appendices C.1, C.1.1 and C.2; Shamir, *How to Share a Secret*, 1979.
+
+## Build & Verify
+
+```bash
+npm test                          # 10 Python kit tests, then 86 unit tests in 7 files (10 for the Challenge)
+npm run test:challenge-mutations  # 54 deliberate mistakes in the Challenge game, each caught by its named test
+npm run test:mutations            # 14 visual-sharing mutations, each killed by a named test
+npm run build                     # reading check, publish-request check, typecheck, production build
+npm run test:e2e                  # 36 Playwright tests in 6 files, 15 of them in e2e/challenge.spec.ts
+```
+
+`mutation-evidence-challenge.json` records the last complete run of the deliberate mistakes.
 
 ## Visual-sharing source and limits
 

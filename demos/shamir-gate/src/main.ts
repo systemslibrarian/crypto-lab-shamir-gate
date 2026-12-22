@@ -1,7 +1,7 @@
 /**
  * Shamir-Gate — Main UI
- * Nine-tab secret-sharing demo: Lesson, Gate, Polynomial, Security Proof,
- * Visual Shares, AES Vault, Failure Lab, Real World, Adi Shamir.
+ * Ten-tab secret-sharing demo: Lesson, Gate, Polynomial, Security Proof,
+ * Visual Shares, AES Vault, Failure Lab, Real World, Adi Shamir, Challenge.
  * All arithmetic: BigInt over GF(p). All randomness via crypto.getRandomValues. No float in math.
  */
 
@@ -28,27 +28,70 @@ import {
 import { drawPolynomial, animatePolynomial } from './polynomial-canvas';
 import { validateShareSet, type FailureCategory } from './shares';
 import { initVisualTab, visualPanelHtml } from './visual-ui';
+import { mountShamirGateChallenge } from './student-challenge';
 
 // ── Tab system ────────────────────────────────────────────────────
+function showTab(btn: HTMLButtonElement): void {
+  document.querySelectorAll<HTMLButtonElement>('.tab-btn').forEach(b => { b.setAttribute('aria-selected', 'false'); b.setAttribute('tabindex', '-1'); });
+  document.querySelectorAll<HTMLDivElement>('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.setAttribute('aria-selected', 'true');
+  btn.setAttribute('tabindex', '0');
+  const target = btn.getAttribute('aria-controls');
+  if (target) document.getElementById(target)?.classList.add('active');
+}
+
 function initTabs(): void {
   const tabBtns = document.querySelectorAll<HTMLButtonElement>('.tab-btn');
-  const tabPanels = document.querySelectorAll<HTMLDivElement>('.tab-panel');
   tabBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      tabBtns.forEach(b => { b.setAttribute('aria-selected', 'false'); b.setAttribute('tabindex', '-1'); });
-      tabPanels.forEach(p => p.classList.remove('active'));
-      btn.setAttribute('aria-selected', 'true');
-      btn.setAttribute('tabindex', '0');
-      const target = btn.getAttribute('aria-controls');
-      if (target) document.getElementById(target)?.classList.add('active');
+      showTab(btn);
+      // The Challenge tab has its own address, #challenge; every other tab clears it.
+      if (btn.id === 'tab-challenge') {
+        mountChallenge();
+        if (location.hash !== '#challenge') history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+      } else if (CHALLENGE_HASHES.includes(location.hash) || location.hash.startsWith('#share=')) {
+        history.replaceState(null, '', `${location.pathname}${location.search}`);
+      }
     });
     btn.addEventListener('keydown', (e) => {
       const tabs = [...tabBtns];
       const idx = tabs.indexOf(btn);
       if (e.key === 'ArrowRight') { tabs[(idx + 1) % tabs.length].focus(); tabs[(idx + 1) % tabs.length].click(); }
       if (e.key === 'ArrowLeft')  { tabs[(idx - 1 + tabs.length) % tabs.length].focus(); tabs[(idx - 1 + tabs.length) % tabs.length].click(); }
+      if (e.key === 'Home' || e.key === 'End') {
+        e.preventDefault();
+        const next = tabs[e.key === 'Home' ? 0 : tabs.length - 1];
+        next.focus();
+        next.click();
+      }
     });
   });
+}
+
+// ── Challenge tab: student-written Python, mounted once ─────────────
+// #challenge, the two older names and #share=… links open it, at load and later.
+const CHALLENGE_HASHES = ['#challenge', '#student-adversary', '#attack-challenge'];
+let challengeMounted = false;
+
+function mountChallenge(): void {
+  if (challengeMounted) return;
+  const host = document.getElementById('challenge');
+  if (!host) return;
+  challengeMounted = true;
+  mountShamirGateChallenge(host);
+}
+
+function openChallengeFromHash(): void {
+  if (location.hash === '#student-adversary' || location.hash === '#attack-challenge') {
+    history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+  }
+  if (location.hash !== '#challenge' && !location.hash.startsWith('#share=')) return;
+  const btn = document.getElementById('tab-challenge') as HTMLButtonElement | null;
+  if (!btn) return;
+  showTab(btn);
+  mountChallenge();
+  // A #share= link scrolls the panel itself once it has loaded the program.
+  if (location.hash === '#challenge') document.getElementById('challenge')?.scrollIntoView({ block: 'start' });
 }
 
 // ── Helpers ───────────────────────────────────────────────────────
@@ -1116,6 +1159,9 @@ function renderShell(): void {
     <p class="cl-hero-why-text">Any t valid, available shares can recover the secret, so a t-of-n split tolerates n−t missing shares. Below threshold, the shares add no information once the field is fixed. The Gate chooses a public prime based on the entered value, so the prime reveals its encoded size range.</p>
   </aside>
 </header>
+<aside class="challenge-callout" aria-label="Student challenge">
+  <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
+</aside>
 
 <div class="tabs-wrap">
   <div class="tab-list" role="tablist" aria-label="Demo sections">
@@ -1128,6 +1174,7 @@ function renderShell(): void {
     <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-fail"     id="btn-fail"     tabindex="-1">Failure Lab</button>
     <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-rw"       id="btn-rw"       tabindex="-1">Real World</button>
     <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-shamir"   id="btn-shamir"   tabindex="-1">Adi Shamir</button>
+    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-challenge" id="tab-challenge" tabindex="-1">Challenge</button>
   </div>
 
   <!-- ── TAB 0: LESSON (guided arc) ── -->
@@ -1525,6 +1572,11 @@ function renderShell(): void {
       </div>
     </div>
   </div>
+
+  <!-- ── TAB 7: CHALLENGE (student-written Python; mounted the first time it opens) ── -->
+  <div class="tab-panel challenge-shell" id="panel-challenge" role="tabpanel" aria-labelledby="tab-challenge" tabindex="0">
+    <div id="challenge"></div>
+  </div>
 </div>
 `;
 }
@@ -1542,5 +1594,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // Security proof is static — render on load
   // Wait one tick so DOM is ready
   setTimeout(() => initSecurityTab(), 0);
+  openChallengeFromHash();
+  window.addEventListener('hashchange', openChallengeFromHash);
+  document.querySelector('.challenge-callout a')?.addEventListener('click', () => {
+    const btn = document.getElementById('tab-challenge') as HTMLButtonElement | null;
+    if (btn) { showTab(btn); mountChallenge(); }
+  });
 });
 

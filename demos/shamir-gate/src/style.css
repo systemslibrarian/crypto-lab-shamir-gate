@@ -1216,3 +1216,53 @@ footer a:hover { color: var(--text); }
 #further-reading ul { padding-left: 1.25rem; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* ── Student Challenge (the shared panel brings its own stylesheet) ── */
+/* The shared stylesheet draws the callout and the two badges with --accent, which this lab
+   does not define. Both places get this lab's accent, --cyan. */
+.challenge-callout, #challenge { --accent: var(--cyan); }
+.challenge-callout {
+  margin: 0 0 1.25rem;
+  background: color-mix(in srgb, var(--cyan) 8%, var(--bg2));
+  font-family: var(--font-mono);
+  font-size: .9rem;
+}
+.challenge-callout a { font-weight: 700; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--cyan);
+  --student-accent-hover: var(--cyan);
+  --student-accent-ink: var(--on-accent);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--bg3);
+  --student-surface: var(--bg2);
+  --student-surface-2: var(--bg3);
+  --student-surface-3: var(--border-bright);
+  --student-border: var(--border-bright);
+  --student-border-strong: var(--control-border);
+  --student-text: var(--text);
+  --student-text-dim: var(--text-mono);
+  --student-text-muted: var(--text-mono);
+  --student-neutral: var(--text-mono);
+  --student-neutral-bg: var(--bg3);
+  --student-ok: var(--green);
+  --student-ok-bg: color-mix(in srgb, var(--green) 10%, var(--bg2));
+  --student-ok-ink: var(--text);
+  --student-warning: var(--gold);
+  --student-warning-bg: color-mix(in srgb, var(--gold) 10%, var(--bg2));
+  --student-alarm: var(--red);
+  --student-alarm-bg: color-mix(in srgb, var(--red) 12%, var(--bg2));
+  --student-alarm-ink: var(--text);
+  --student-display: var(--font-sans);
+  --student-mono: var(--font-mono);
+  padding: 1.5rem;
+  border: 1px solid var(--border-bright);
+  border-radius: var(--radius);
+  /* Clears the sticky Crypto Lab bar when a link scrolls the panel into view. */
+  scroll-margin-top: 5rem;
+}
+/* The lab's own button rule writes every button in capitals; the panel keeps its own lettering. */
+#challenge button { text-transform: none; letter-spacing: normal; }
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+#challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }

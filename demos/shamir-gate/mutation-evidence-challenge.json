@@ -1,0 +1,334 @@
+{
+  "recordedAt": "2026-12-22T22:48:36.325Z",
+  "testFile": "src/challenge/shamir-shares.test.ts",
+  "sourceSha256": "cd8b5ab4e0ebafa37f9f74af66743f06538303d839b397a15c95e7233f29ed0e",
+  "baselineArtifactSha256": "05eab95efccaa02da88af84760bcab96d1fe3915538f2c95797681083e389683",
+  "restoredArtifactSha256": "05eab95efccaa02da88af84760bcab96d1fe3915538f2c95797681083e389683",
+  "mutations": [
+    {
+      "name": "a larger field than the page says",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "a6cbc0f08661be6e53babf41eda5129ca7a97cbf4296fc3bd5e30ef6db75531f",
+      "failedTest": "pins the field, the threshold, the call limit and what info() discloses"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "1657fa267c7581730bbae0160153878df0f0ad191a63324f27150f59e3fe7a8f",
+      "failedTest": "pins the field, the threshold, the call limit and what info() discloses"
+    },
+    {
+      "name": "the call limit is not enforced",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "fd679166d8e4a8bcc184e601335bfc62599309e5a28739256fbabc1f4a240857",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "f624db61bbc4387057ac702fe250e00f63b038b06dc1ab6f376eed8d841d1301",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() shows the secret",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "2db72a9247f745592279fed2fa84df8d15793923e21508c4005cb79d5b6d212a",
+      "failedTest": "pins the field, the threshold, the call limit and what info() discloses"
+    },
+    {
+      "name": "info() names the wrong missing shareholder",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "698df1f1922e6698a13826ca4e7929be17fbc2a97a2a9130be231ea751d014b4",
+      "failedTest": "pins the field, the threshold, the call limit and what info() discloses"
+    },
+    {
+      "name": "reconstruct shows only two shares",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "8b578e03b27b4b7898f72472f2a92db32aa10fe7a526576bff65eb603019a7a9",
+      "failedTest": "pins the field, the threshold, the call limit and what info() discloses"
+    },
+    {
+      "name": "every game has the same secret",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "2da4c881108db76cce3a14feebedc6b91bdd671de53d9720bf6d713010e0bd5c",
+      "failedTest": "deals a new split, new holders and new secrets in every game"
+    },
+    {
+      "name": "the dealer uses threshold 2",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "0ec5be97b99e83bef692f5b1cb13af072feb121d8660148ec1cdb222efb85290",
+      "failedTest": "deals a new split, new holders and new secrets in every game"
+    },
+    {
+      "name": "the holders are never shuffled",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "806ab0927924dd88f075e766eea6c4781cf48207a31e9894eb817f426f82168b",
+      "failedTest": "deals a new split, new holders and new secrets in every game"
+    },
+    {
+      "name": "the missing share is handed out",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "8bc50873d582363a058903132f234742188e56bfca3ab0fe6b167ab777b6d1f8",
+      "failedTest": "deals a new split, new holders and new secrets in every game"
+    },
+    {
+      "name": "secret_a is always the same",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "56afc83cae0d62812e0515070ed9c5a5cb29aa9be08ab11f230fd4adb8bbc360",
+      "failedTest": "deals a new split, new holders and new secrets in every game"
+    },
+    {
+      "name": "secret_b may equal secret_a",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "d7c30dbfd9c911c919f42c20dd97cfbe3c176d7cc5d2d2fec77f742a7abba994",
+      "failedTest": "deals a new split, new holders and new secrets in every game"
+    },
+    {
+      "name": "reconstruct deals only two shares",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "2a629f2a16691bb86a2407455636718452ebdf47c71ef1fbc81ddeb6be4d0880",
+      "failedTest": "deals a new split, new holders and new secrets in every game"
+    },
+    {
+      "name": "any prime counts as this split",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "37bfee4aee4274986839b7a7e90b5d7c4fdf5dacd8830f62152b375fd419e9a6",
+      "failedTest": "needs the same split, the missing holder, a field value and the named secret, each on its own"
+    },
+    {
+      "name": "any x but 0 counts as the missing shareholder",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "38d46bb6441520305b9ca1bfdb9b023d27b0cd89e6173f769a8ee2dbd7bc1ca9",
+      "failedTest": "needs the same split, the missing holder, a field value and the named secret, each on its own"
+    },
+    {
+      "name": "a value of p counts as a field value",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "a631d794df5441611be9b71fc31368a0125c161547cffb472c241d6c3abaefba",
+      "failedTest": "needs the same split, the missing holder, a field value and the named secret, each on its own"
+    },
+    {
+      "name": "any reconstruction fits",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "a2ab57dbf100ecf6760aed216bb7b49bc300acf2cfd08542aaed933de3caff54",
+      "failedTest": "needs the same split, the missing holder, a field value and the named secret, each on its own"
+    },
+    {
+      "name": "the prime is dropped from the win",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "51532bb084dfea774989403ef9a9194f155bd3fd56a4fca95609d0922e78105c",
+      "failedTest": "needs the same split, the missing holder, a field value and the named secret, each on its own"
+    },
+    {
+      "name": "the missing shareholder is dropped from the win",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "f1e73cc984e044505180c1ee28715c1eeeb3f40e13be92a4da490d3ae1f0326a",
+      "failedTest": "needs the same split, the missing holder, a field value and the named secret, each on its own"
+    },
+    {
+      "name": "the field value is dropped from the win",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "75bf60939db3033d73cf717cba55504c2ccff3f1067c109ee4deba5fa9436d32",
+      "failedTest": "needs the same split, the missing holder, a field value and the named secret, each on its own"
+    },
+    {
+      "name": "the named secret is dropped from the win",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "04916495e6f0597c11073d0871f6d3bc51bf8cc574a6602f5e9039cb8153b2ab",
+      "failedTest": "needs the same split, the missing holder, a field value and the named secret, each on its own"
+    },
+    {
+      "name": "Share B is not judged",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "44397076f632f3b34392395adb938a8794089dc8245970b870693b6d7c0cf1d3",
+      "failedTest": "needs the same split, the missing holder, a field value and the named secret, each on its own"
+    },
+    {
+      "name": "Share B is judged against secret_a",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "97346a57fdf652a669a3af4b93f7dc801a14dfe3e1d424855414d2014894f07c",
+      "failedTest": "needs the same split, the missing holder, a field value and the named secret, each on its own"
+    },
+    {
+      "name": "the shares are combined in another field",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "dd867a1c27e70637ad4bb1ea99832e0232d3b175b6d4376dbb3ac3f124b6f3bb",
+      "failedTest": "reproduces the independent fixture and the RFC 9591 test vector with the lab's own functions"
+    },
+    {
+      "name": "an x equal to a given x mod p reaches the division",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "21ec111621816f7d08a54c9a2d00d48da0174aff6b6fa60a4d16f1fba41fdae0",
+      "failedTest": "decides every answer of the shared table as the kit does"
+    },
+    {
+      "name": "info() swaps secret_a and secret_b",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "d848a9774b926397ae13a68c12cfe8a806f2a3df0a3b39ec6b22e52fd9c9eaee",
+      "failedTest": "pins the field, the threshold, the call limit and what info() discloses"
+    },
+    {
+      "name": "the two given shares are not sorted by x",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "b1fbdb1d8ebcf81b5ce27b18c5c28c06051409462e02536ee95e6007be90bf2d",
+      "failedTest": "deals a new split, new holders and new secrets in every game"
+    },
+    {
+      "name": "the secret plus p counts as the secret",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "8287542892324d614e4ae0e4e3de1a775e3bcd4d7862a8b45460099bb457aee1",
+      "failedTest": "needs the exact secret of the split"
+    },
+    {
+      "name": "a field value wins",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "aca5d2dbf04a92644d79924e3aecf4580bec64e24dc4b2ef35974257ec9cd97a",
+      "failedTest": "needs the exact secret of the split"
+    },
+    {
+      "name": "p counts as a field value",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "96095d7cc30da3b7c0611dcabd0f3057b98c7fa666a74396c8d0303bde102000",
+      "failedTest": "needs the exact secret of the split"
+    },
+    {
+      "name": "negative numbers count as field values",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "cf1299c9109e064a72689c4bdfedefc5cbddc8053688d2b3af268180d133c27e",
+      "failedTest": "needs the exact secret of the split"
+    },
+    {
+      "name": "one text is taken for a list",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "4f63b2a933d72163f3ebb90b346e511e98f87cbe2aecee6c7b41f689fa084a44",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "three shares are accepted",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "40758dfe80f5a01b6ea13a1aab87ccf03a7e058af17bc0cc39931a665cb00364",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "bytes get the wrong message",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "9db4ea127ba52910cd77dbded8da72962961979509f61daa8e84cde91d576f4b",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "a share one character too long is accepted",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "689c18f9cc317df579a2bc1d66cec4c15a551185a0c522db4b83bcdb5b98af98",
+      "failedTest": "decides every answer of the shared table as the kit does"
+    },
+    {
+      "name": "spaces are accepted in a share",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "44b76ddff7e015d4671de56c0b20b84f5014a102c8f87c3206b935de952aab2f",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "a line break after a share is accepted",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "0000d7b8dc557c906dcae1a69263d106dae03252498406b978407e4f349af8df",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "a number above 2^53 - 1 is accepted",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "38fb4e534dd4996ade18023dbb65f8508efc7beed59decfde48205e2f06725e7",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "a number in a list is taken for a text",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "024769119c3ba242bcb4c9e6661ff9c0d69829a02197d73a1d79ed64bfb063a6",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "a list in a list is called a dictionary",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "1bee8e9e1d6f2be643eee1c87539cfe7c4d63cf5ce0d64a168e81820f9809da4",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "fractions are rounded",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "9090505ea897afd5365a60ddfc41be9059f01f882f1f783c93b6e7e01a32be39",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "True and False get the wrong message",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "e0f310932442bad98cb72246fda2a248ccf0f15138d676849b3d80f30a30919c",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "text is read as a number",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "cec351b74ccd5ca6ace501f63147745a17a9e73c2be4b7a395ef7d55b375444d",
+      "failedTest": "stops the game on a wrong return type, an argument to info() or too many calls"
+    },
+    {
+      "name": "swapped shares are not named",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "64eb0b72c6fcf758daa9df2ee522e8a1f4e23a46613fc4abdcd02964be75e6f4",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a repeated shareholder is not named",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "18ea19e1e7af4d1870fec681fb8dce7aaba8571f5e0b72ed1cf45c9b8d20edbf",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "x = 0 is not explained",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "0a804ea373059f7c3522c34dde7238b75630994832d222462467c63c8d26ecb6",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a multiple of p is not called the point x = 0",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "ddccdaacc16800a828e2b009cef5c6a99d54acdc2923581bffabb89885db96f4",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "Share B is compared with secret_a in its message",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "57f6a0ab20a0e5978ac702a54f95b3e0d397437ed3d7a6f156db3c5f18b5099e",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "an answer outside the field is called a wrong secret",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "78f0e489850b89ca83de37251bcc7452ee692712eac91115acaf680ef5481907",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the record names the wrong secret",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "3504db1cf7960f4a929cd823c1d9ab03b05baa092f1a7e18ea91431f2db56aa6",
+      "failedTest": "records the shares, the answer and each condition after the game"
+    },
+    {
+      "name": "the record says every share is a field value",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "2778287fc6d229b78841b36178ca81b7c9ab8651e77e9cea7089c5f5abbc1f66",
+      "failedTest": "records the shares, the answer and each condition after the game"
+    },
+    {
+      "name": "the record shows the wrong missing share",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "1e1ef624c7abb4de9a0a70281a1fb2b95f6ec2edc590a8f42ab16b69500825fa",
+      "failedTest": "records the shares, the answer and each condition after the game"
+    },
+    {
+      "name": "the record of reconstruct mixes up its conditions",
+      "file": "src/challenge/shamir-shares.ts",
+      "artifactSha256": "da93fbdf3a9b129caaa46b23f050e4197a5328f86bbd22ec941d636b044f14b6",
+      "failedTest": "records the shares, the answer and each condition after the game"
+    }
+  ],
+  "allKilled": true
+}

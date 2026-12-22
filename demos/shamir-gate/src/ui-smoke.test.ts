@@ -15,10 +15,11 @@ beforeAll(async () => {
 const $ = (id: string) => document.getElementById(id);
 
 describe('UI smoke — the shell and every tab mount without errors', () => {
-  it('renders all nine tabs', () => {
-    expect(document.querySelectorAll('.tab-btn')).toHaveLength(9);
-    ['tab-lesson', 'tab-gate', 'tab-poly', 'tab-proof', 'tab-visual', 'tab-aes', 'tab-fail', 'tab-rw', 'tab-shamir']
+  it('renders all ten tabs, with the Challenge last', () => {
+    expect(document.querySelectorAll('.tab-btn')).toHaveLength(10);
+    ['tab-lesson', 'tab-gate', 'tab-poly', 'tab-proof', 'tab-visual', 'tab-aes', 'tab-fail', 'tab-rw', 'tab-shamir', 'panel-challenge']
       .forEach(id => expect($(id), id).not.toBeNull());
+    expect([...document.querySelectorAll('.tab-btn')].at(-1)!.textContent).toBe('Challenge');
   });
 
   it('lands on the Lesson tab with content and nav', () => {

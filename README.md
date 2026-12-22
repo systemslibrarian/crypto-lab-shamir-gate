@@ -17,6 +17,10 @@ construction: it expands each source pixel into four subpixels, enumerates the
 exact one-share distributions, reconstructs by physical Boolean OR, and keeps a
 digital XOR comparison separate from transparency stacking.
 
+A last tab, Challenge, lets students write Python in the page: the missing share that makes two
+shares fit any named secret, and the reconstruction of a secret from three shares. The take-home
+kit in `demos/shamir-gate/python/` plays the same games.
+
 ## When to Use It
 
 - Distributing a secret across multiple custodians with a threshold requirement.
