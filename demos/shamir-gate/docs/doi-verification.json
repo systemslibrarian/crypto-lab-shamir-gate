@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T13:04:44.371029+00:00",
+  "checkedUtc": "2026-12-22T01:18:55.080142+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -62,6 +62,65 @@
       "crossrefPages": null,
       "officialSource": "https://www.rfc-editor.org/info/rfc9591",
       "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9591"
+    },
+    {
+      "doi": "10.1007/BFb0053419",
+      "crossrefDoi": "10.1007/bfb0053419",
+      "title": "Visual cryptography",
+      "authors": [
+        "Moni Naor",
+        "Adi Shamir"
+      ],
+      "editors": [],
+      "year": 1995,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "Moni Naor, Adi Shamir. Visual cryptography. Advances in Cryptology — EUROCRYPT ’94, LNCS 950, pp. 1–12, 1995.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/BFb0053419",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/BFb0053419",
+      "catalogId": "CL17433",
+      "checkedUtc": "2026-12-22T01:18:55.080064+00:00",
+      "editionNote": "EUROCRYPT 1994 proceedings published in 1995; the later online archive date does not change the proceedings year.",
+      "catalogRowAtCheck": 42368,
+      "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T01:18:55.080139+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.1145/359168.359176",
+        "catalogId": "CL3920",
+        "catalogRowAtCheck": 4178,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "Original polynomial secret-sharing construction."
+      },
+      {
+        "doi": "10.6028/NIST.SP.800-38D",
+        "catalogId": "CL11469",
+        "catalogRowAtCheck": 35035,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "Normative authenticated-encryption specification for the AES-GCM split-key exhibit."
+      },
+      {
+        "doi": "10.17487/RFC9591",
+        "catalogId": "CL18622",
+        "catalogRowAtCheck": 43655,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "Normative threshold-signing follow-on explicitly linked by this lab."
+      },
+      {
+        "doi": "10.1007/BFb0053419",
+        "catalogId": "CL17433",
+        "catalogRowAtCheck": 42368,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
+        "selectionReason": "Original visual-sharing construction directly implemented in the separate visual exhibit."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four additional reading selection from current Master Catalog works, preferring defining constructions and normative implementation standards. Bibliography-only changes; no new scientific review or rollout acceptance credit."
 }

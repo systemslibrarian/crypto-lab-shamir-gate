@@ -22,5 +22,13 @@
     "catalogId": "CL18622",
     "checkedUtc": "2026-12-21",
     "note": "The separate threshold-signature specification referenced by the lab’s protocol comparison."
+  },
+  {
+    "label": "Visual secret sharing",
+    "citation": "Moni Naor, Adi Shamir. Visual cryptography. Advances in Cryptology — EUROCRYPT ’94, LNCS 950, pp. 1–12, 1995.",
+    "doi": "10.1007/BFb0053419",
+    "catalogId": "CL17433",
+    "checkedUtc": "2026-12-22",
+    "note": "The original Naor–Shamir construction supplies the model for the separate binary 2-of-2 transparency exhibit: pixel expansion, stacking and contrast. Its visual shares are distinct from the polynomial shares used elsewhere on this page."
   }
 ]
