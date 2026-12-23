@@ -181,10 +181,6 @@ npm run test:e2e                  # 36 Playwright tests in 6 files, 15 of them i
 
 This demo is one module in the **Crypto-Lab** collection at [systemslibrarian.github.io/crypto-lab/](https://systemslibrarian.github.io/crypto-lab/).
 
----
-
-*Whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31*
-
 ## Further reading
 
 <!-- BEGIN GENERATED FURTHER READING -->
@@ -214,3 +210,7 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in 
 - [Threshold ML-DSA](https://systemslibrarian.github.io/crypto-lab-threshold-mldsa/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*Whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31*

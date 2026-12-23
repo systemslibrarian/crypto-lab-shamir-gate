@@ -78,7 +78,9 @@ test('the Challenge is the last tab, keeps its program across tabs, and owns the
   await page.goto('.');
   const tabs = page.locator('.tab-list [role="tab"]');
   await expect(tabs).toHaveCount(10);
-  await expect(tabs.last()).toHaveText('Challenge');
+  // The exhibit strip numbers the tab in an aria-hidden span: it reads "10 Challenge" and is named "Challenge".
+  await expect(tabs.last()).toHaveText('10 Challenge');
+  await expect(tabs.last()).toHaveAccessibleName('Challenge');
   await expect(tabs.last()).toHaveAttribute('aria-controls', 'panel-challenge');
   await expect(page.locator('#panel-challenge')).toHaveAttribute('aria-labelledby', 'tab-challenge');
 

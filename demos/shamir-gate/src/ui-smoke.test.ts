@@ -19,7 +19,11 @@ describe('UI smoke — the shell and every tab mount without errors', () => {
     expect(document.querySelectorAll('.tab-btn')).toHaveLength(10);
     ['tab-lesson', 'tab-gate', 'tab-poly', 'tab-proof', 'tab-visual', 'tab-aes', 'tab-fail', 'tab-rw', 'tab-shamir', 'panel-challenge']
       .forEach(id => expect($(id), id).not.toBeNull());
-    expect([...document.querySelectorAll('.tab-btn')].at(-1)!.textContent).toBe('Challenge');
+    // The exhibit strip numbers each tab in an aria-hidden span, so the tab is still named "Challenge".
+    const last = [...document.querySelectorAll('.tab-btn')].at(-1)!;
+    expect(last.textContent).toBe('10 Challenge');
+    expect(last.querySelector('.exhibit-strip-num')!.getAttribute('aria-hidden')).toBe('true');
+    expect(last.querySelector('.exhibit-strip-num')!.textContent).toBe('10');
   });
 
   it('lands on the Lesson tab with content and nav', () => {

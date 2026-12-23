@@ -40,30 +40,38 @@ function showTab(btn: HTMLButtonElement): void {
   if (target) document.getElementById(target)?.classList.add('active');
 }
 
+function chooseTab(btn: HTMLButtonElement): void {
+  showTab(btn);
+  // The Challenge tab has its own address, #challenge; every other tab clears it.
+  if (btn.id === 'tab-challenge') {
+    mountChallenge();
+    if (location.hash !== '#challenge') history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+  } else if (CHALLENGE_HASHES.includes(location.hash) || location.hash.startsWith('#share=')) {
+    history.replaceState(null, '', `${location.pathname}${location.search}`);
+  }
+}
+
 function initTabs(): void {
   const tabBtns = document.querySelectorAll<HTMLButtonElement>('.tab-btn');
   tabBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      showTab(btn);
-      // The Challenge tab has its own address, #challenge; every other tab clears it.
-      if (btn.id === 'tab-challenge') {
-        mountChallenge();
-        if (location.hash !== '#challenge') history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
-      } else if (CHALLENGE_HASHES.includes(location.hash) || location.hash.startsWith('#share=')) {
-        history.replaceState(null, '', `${location.pathname}${location.search}`);
-      }
+      chooseTab(btn);
+      // A click brings the panel's top to just under the sticky top bar ([role="tabpanel"] scroll-margin-top).
+      // The arrow keys, Home and End below change the tab without scrolling, so the focused tab stays in view.
+      const panel = document.getElementById(btn.getAttribute('aria-controls') ?? '');
+      if (panel && typeof panel.scrollIntoView === 'function') panel.scrollIntoView({ block: 'start' });
     });
     btn.addEventListener('keydown', (e) => {
       const tabs = [...tabBtns];
       const idx = tabs.indexOf(btn);
-      if (e.key === 'ArrowRight') { tabs[(idx + 1) % tabs.length].focus(); tabs[(idx + 1) % tabs.length].click(); }
-      if (e.key === 'ArrowLeft')  { tabs[(idx - 1 + tabs.length) % tabs.length].focus(); tabs[(idx - 1 + tabs.length) % tabs.length].click(); }
+      let next: HTMLButtonElement | undefined;
+      if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+      if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
       if (e.key === 'Home' || e.key === 'End') {
         e.preventDefault();
-        const next = tabs[e.key === 'Home' ? 0 : tabs.length - 1];
-        next.focus();
-        next.click();
+        next = tabs[e.key === 'Home' ? 0 : tabs.length - 1];
       }
+      if (next) { next.focus(); chooseTab(next); }
     });
   });
 }
@@ -1164,17 +1172,17 @@ function renderShell(): void {
 </aside>
 
 <div class="tabs-wrap">
-  <div class="tab-list" role="tablist" aria-label="Demo sections">
-    <button class="tab-btn" role="tab" aria-selected="true"  aria-controls="tab-lesson"  id="btn-lesson"  tabindex="0">Lesson</button>
-    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-gate"     id="btn-gate"     tabindex="-1">The Gate</button>
-    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-poly"     id="btn-poly"     tabindex="-1">Polynomial</button>
-    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-proof"    id="btn-proof"    tabindex="-1">Security Proof</button>
-    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-visual"   id="btn-visual"   tabindex="-1">Visual Shares</button>
-    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-aes"      id="btn-aes"      tabindex="-1">AES Vault</button>
-    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-fail"     id="btn-fail"     tabindex="-1">Failure Lab</button>
-    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-rw"       id="btn-rw"       tabindex="-1">Real World</button>
-    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-shamir"   id="btn-shamir"   tabindex="-1">Adi Shamir</button>
-    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-challenge" id="tab-challenge" tabindex="-1">Challenge</button>
+  <div class="tab-list exhibit-strip" role="tablist" aria-label="Demo sections">
+    <button class="tab-btn exhibit-strip-item" role="tab" aria-selected="true" aria-controls="tab-lesson" id="btn-lesson" tabindex="0"><span class="exhibit-strip-num" aria-hidden="true">01</span> Lesson</button>
+    <button class="tab-btn exhibit-strip-item" role="tab" aria-selected="false" aria-controls="tab-gate" id="btn-gate" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">02</span> The Gate</button>
+    <button class="tab-btn exhibit-strip-item" role="tab" aria-selected="false" aria-controls="tab-poly" id="btn-poly" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">03</span> Polynomial</button>
+    <button class="tab-btn exhibit-strip-item" role="tab" aria-selected="false" aria-controls="tab-proof" id="btn-proof" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">04</span> Security Proof</button>
+    <button class="tab-btn exhibit-strip-item" role="tab" aria-selected="false" aria-controls="tab-visual" id="btn-visual" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">05</span> Visual Shares</button>
+    <button class="tab-btn exhibit-strip-item" role="tab" aria-selected="false" aria-controls="tab-aes" id="btn-aes" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">06</span> AES Vault</button>
+    <button class="tab-btn exhibit-strip-item" role="tab" aria-selected="false" aria-controls="tab-fail" id="btn-fail" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">07</span> Failure Lab</button>
+    <button class="tab-btn exhibit-strip-item" role="tab" aria-selected="false" aria-controls="tab-rw" id="btn-rw" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">08</span> Real World</button>
+    <button class="tab-btn exhibit-strip-item" role="tab" aria-selected="false" aria-controls="tab-shamir" id="btn-shamir" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">09</span> Adi Shamir</button>
+    <button class="tab-btn exhibit-strip-item" role="tab" aria-selected="false" aria-controls="panel-challenge" id="tab-challenge" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">10</span> Challenge</button>
   </div>
 
   <!-- ── TAB 0: LESSON (guided arc) ── -->

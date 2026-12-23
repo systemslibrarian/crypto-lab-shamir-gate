@@ -71,11 +71,18 @@ body {
 .skip-link:focus { top: 0; }
 
 /* ── App shell ── */
-#app {
+/* The content column: <main id="app"> (hero, callout, strip, exhibits), then
+   Further reading, Related demos and the scripture footer, all on the same edges. */
+.page-column {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 1rem 3rem;
+  padding: 0 1rem;
 }
+
+/* A jump to the hero (skip link) or to a tab panel (a click on its tab) lands
+   just under the sticky Crypto Lab top bar. */
+#main-content,
+[role="tabpanel"] { scroll-margin-top: 4.5rem; }
 
 /* ── Header ── */
 /* Accent maps to this demo's --cyan; --border/--text-dim are its own theme
@@ -93,39 +100,67 @@ body {
 /* ── Tabs ── */
 .tabs-wrap { margin-top: 1.5rem; }
 
-.tab-list {
-  display: flex;
-  overflow-x: auto;
-  border-bottom: 2px solid var(--border);
+/* The exhibit strip (the tab list). --strip-line is the cell boundary, the lab's
+   control-border colour: 5.0:1 on the page, 4.8:1 on a cell, 4.2:1 on a hovered
+   cell. Each cell draws its own top and left line; the list draws the right and
+   bottom edge. The current tab is underlined in the lab's tab colour (gold). */
+.exhibit-strip { --strip-line: var(--control-border); margin: 1.25rem 0; }
+.exhibit-strip > ol,
+.exhibit-strip[role="tablist"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 0;
+  padding: 0;
   list-style: none;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
 }
-
-.tab-btn {
-  flex: 0 0 auto;
-  background: none;
-  border: none;
+.exhibit-strip > ol { margin: 0; }
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
   border-bottom: 3px solid transparent;
-  margin-bottom: -2px;
-  padding: .65rem 1.1rem;
-  color: var(--text-dim);
-  font-family: var(--font-mono);
-  font-size: .78rem;
-  font-weight: 600;
-  letter-spacing: .06em;
-  text-transform: uppercase;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--bg2);
+  color: var(--text);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  letter-spacing: normal;
+  text-transform: none;
+  text-align: left;
+  text-decoration: none;
   cursor: pointer;
-  white-space: nowrap;
-  transition: color .2s, border-color .2s;
 }
-.tab-btn:hover { color: var(--text); }
-.tab-btn[aria-selected="true"] {
-  color: var(--gold);
-  border-bottom-color: var(--gold);
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-mono); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--cyan) 8%, var(--bg2)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+.exhibit-strip-item[aria-selected="true"],
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--tab-active-border); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--tab-active-border); }
+/* Ten cells: two rows of five where one row would clip the longer titles. */
+@media (min-width: 761px) and (max-width: 1080px) {
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
-.tab-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .exhibit-strip > ol,
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd),
+  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 
 .tab-panel { display: none; padding: 2rem 0; }
 .tab-panel.active { display: block; }
@@ -749,26 +784,6 @@ button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
   margin-top: 1.25rem;
 }
 
-/* ── Footer ── */
-footer {
-  text-align: center;
-  padding: 1.75rem 1rem;
-  font-size: .82rem;
-  color: var(--text-dim);
-  border-top: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-style: italic;
-  margin-top: 3rem;
-}
-/* Inline links in the footer text block: color alone is not enough (WCAG 1.4.1),
-   so keep a persistent underline, and use the accent hue which meets AA on the
-   footer background in both themes. */
-footer a {
-  color: var(--cyan);
-  text-decoration: underline;
-}
-footer a:hover { color: var(--text); }
-
 /* ── Utility ── */
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0;
@@ -777,10 +792,6 @@ footer a:hover { color: var(--text); }
 }
 
 .mono { font-family: var(--font-mono); }
-
-@media (max-width: 480px) {
-  .tab-btn { font-size: .7rem; padding: .55rem .7rem; }
-}
 
 /* Mobile: 16px form fields stop iOS Safari from auto-zooming on focus. */
 @media (max-width: 600px) {
@@ -1200,22 +1211,42 @@ footer a:hover { color: var(--text); }
   .visual-actions button { width: 100%; }
 }
 
-#further-reading, #further-reading * { box-sizing: border-box; }
+/* ── The end of the page: Further reading, Related demos, the scripture footer ──
+   All three sit after <main>, inside .page-column, on the column's edges. */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--bg2);
-  color: var(--text);
-  overflow-wrap: anywhere;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; }
-#further-reading li + li { margin-top: 0.9rem; }
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+/* This lab sets no colour on plain links, so the reading links keep their own. */
 #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--cyan);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--cyan); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); font-family: var(--font-mono); font-size: .82rem; font-style: italic; text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}
 
 /* ── Student Challenge (the shared panel brings its own stylesheet) ── */
 /* The shared stylesheet draws the callout and the two badges with --accent, which this lab
