@@ -138,16 +138,33 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Original publications and implementation standards for the constructions used in this lab.</p>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
     <ul role="list">
-      <li role="listitem"><strong>Shamir secret sharing.</strong> Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612-613. <a href="https://doi.org/10.1145/359168.359176" target="_blank" rel="noopener noreferrer">doi:10.1145/359168.359176</a>. Original publication of the threshold sharing construction used in the lab.</li>
-      <li role="listitem"><strong>GCM authenticated encryption.</strong> Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. <a href="https://doi.org/10.6028/NIST.SP.800-38D" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-38D</a>. The GCM specification for the encrypted record layer.</li>
-      <li role="listitem"><strong>FROST protocol comparison.</strong> D. Connolly, C. Komlo, I. Goldberg, C. A. Wood. The Flexible Round-Optimized Schnorr Threshold (FROST) Protocol for Two-Round Schnorr Signatures. RFC 9591, RFC Editor, 2024. <a href="https://doi.org/10.17487/RFC9591" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9591</a>. The separate threshold-signature specification referenced by the lab’s protocol comparison.</li>
-      <li role="listitem"><strong>Visual secret sharing.</strong> Moni Naor, Adi Shamir. Visual cryptography. Advances in Cryptology — EUROCRYPT ’94, LNCS 950, pp. 1–12, 1995. <a href="https://doi.org/10.1007/BFb0053419" target="_blank" rel="noopener noreferrer">doi:10.1007/BFb0053419</a>. The original Naor–Shamir construction supplies the model for the separate binary 2-of-2 transparency exhibit: pixel expansion, stacking and contrast. Its visual shares are distinct from the polynomial shares used elsewhere on this page.</li>
+      <li><strong>Shamir secret sharing.</strong> Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612-613. <a href="https://doi.org/10.1145/359168.359176" target="_blank" rel="noopener noreferrer">doi:10.1145/359168.359176</a>. Original publication of the threshold sharing construction used in the lab.</li>
+      <li><strong>Cheating shareholders.</strong> Martin Tompa, Heather Woll. How to share a secret with cheaters. Advances in Cryptology — CRYPTO ’86, LNCS 263, pp. 261–265, 1987. <a href="https://doi.org/10.1007/3-540-47721-7_20" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-47721-7_20</a>. The classic paper on secret sharing when some shareholders cheat. Read it next to the Challenge’s first exercise, which shows that whoever holds the last share can make the result any secret, because plain shares carry no check of where they came from.</li>
+      <li><strong>Verifiable secret sharing.</strong> Paul Feldman. A practical scheme for non-interactive verifiable secret sharing. 28th Annual Symposium on Foundations of Computer Science (FOCS), IEEE, 1987, pp. 427–438. <a href="https://doi.org/10.1109/SFCS.1987.4" target="_blank" rel="noopener noreferrer">doi:10.1109/SFCS.1987.4</a>. An efficient non-interactive protocol for verifiable secret sharing (VSS), the check that the Lesson’s last step says plain Shamir lacks: it cannot detect a bad dealer or verify that a share is valid.</li>
+      <li><strong>Shamir shares as Reed-Solomon codes.</strong> Robert J. McEliece, Dilip V. Sarwate. On sharing secrets and Reed-Solomon codes. Communications of the ACM 24(9), 1981, pp. 583–584. <a href="https://doi.org/10.1145/358746.358762" target="_blank" rel="noopener noreferrer">doi:10.1145/358746.358762</a>. Shows that Shamir’s scheme is closely related to Reed-Solomon codes, whose decoding algorithms extend and generalize it. Read it after the Failure Lab’s one corrupted digit, where t shares reconstruct a wrong secret without any warning.</li>
+      <li><strong>GCM authenticated encryption.</strong> Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. <a href="https://doi.org/10.6028/NIST.SP.800-38D" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.SP.800-38D</a>. The GCM specification for the encrypted record layer.</li>
+      <li><strong>FROST protocol comparison.</strong> D. Connolly, C. Komlo, I. Goldberg, C. A. Wood. The Flexible Round-Optimized Schnorr Threshold (FROST) Protocol for Two-Round Schnorr Signatures. RFC 9591, RFC Editor, 2024. <a href="https://doi.org/10.17487/RFC9591" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC9591</a>. The separate threshold-signature specification referenced by the lab’s protocol comparison.</li>
+      <li><strong>Visual secret sharing.</strong> Moni Naor, Adi Shamir. Visual cryptography. Advances in Cryptology — EUROCRYPT ’94, LNCS 950, pp. 1–12, 1995. <a href="https://doi.org/10.1007/BFb0053419" target="_blank" rel="noopener noreferrer">doi:10.1007/BFb0053419</a>. The original Naor–Shamir construction supplies the model for the separate binary 2-of-2 transparency exhibit: pixel expansion, stacking and contrast. Its visual shares are distinct from the polynomial shares used elsewhere on this page.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-vss-gate/">VSS Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-frost-threshold/">FROST Threshold</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/">Threshold Decrypt</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-silent-tally/">Silent Tally</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-threshold-mldsa/">Threshold ML-DSA</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 
     <footer>

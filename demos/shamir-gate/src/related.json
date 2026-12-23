@@ -1,0 +1,7 @@
+[
+  { "id": "vss-gate", "title": "VSS Gate" },
+  { "id": "frost-threshold", "title": "FROST Threshold" },
+  { "id": "threshold-decrypt", "title": "Threshold Decrypt" },
+  { "id": "silent-tally", "title": "Silent Tally" },
+  { "id": "threshold-mldsa", "title": "Threshold ML-DSA" }
+]

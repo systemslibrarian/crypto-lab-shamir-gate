@@ -68,14 +68,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-
-- [crypto-lab-vss-gate](https://systemslibrarian.github.io/crypto-lab-vss-gate/) — Verifiable Secret Sharing (Feldman), which adds the cheating-detection Shamir lacks.
-- [crypto-lab-frost-threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/) — FROST threshold Schnorr signatures built on secret-shared keys.
-- [crypto-lab-threshold-decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/) — threshold decryption where a quorum cooperates to open a ciphertext.
-- [crypto-lab-silent-tally](https://systemslibrarian.github.io/crypto-lab-silent-tally/) — secret-sharing applied to private aggregation/voting.
-- [crypto-lab-threshold-mldsa](https://systemslibrarian.github.io/crypto-lab-threshold-mldsa/) — distributed post-quantum signing from shared key material.
-
 ---
 
 *Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
@@ -86,7 +78,12 @@ npm run dev
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Shamir secret sharing.** Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612-613. [doi:10.1145/359168.359176](https://doi.org/10.1145/359168.359176). Original publication of the threshold sharing construction used in the lab.
+- **Cheating shareholders.** Martin Tompa, Heather Woll. How to share a secret with cheaters. Advances in Cryptology — CRYPTO ’86, LNCS 263, pp. 261–265, 1987. [doi:10.1007/3-540-47721-7_20](https://doi.org/10.1007/3-540-47721-7_20). The classic paper on secret sharing when some shareholders cheat. Read it next to the Challenge’s first exercise, which shows that whoever holds the last share can make the result any secret, because plain shares carry no check of where they came from.
+- **Verifiable secret sharing.** Paul Feldman. A practical scheme for non-interactive verifiable secret sharing. 28th Annual Symposium on Foundations of Computer Science (FOCS), IEEE, 1987, pp. 427–438. [doi:10.1109/SFCS.1987.4](https://doi.org/10.1109/SFCS.1987.4). An efficient non-interactive protocol for verifiable secret sharing (VSS), the check that the Lesson’s last step says plain Shamir lacks: it cannot detect a bad dealer or verify that a share is valid.
+- **Shamir shares as Reed-Solomon codes.** Robert J. McEliece, Dilip V. Sarwate. On sharing secrets and Reed-Solomon codes. Communications of the ACM 24(9), 1981, pp. 583–584. [doi:10.1145/358746.358762](https://doi.org/10.1145/358746.358762). Shows that Shamir’s scheme is closely related to Reed-Solomon codes, whose decoding algorithms extend and generalize it. Read it after the Failure Lab’s one corrupted digit, where t shares reconstruct a wrong secret without any warning.
 - **GCM authenticated encryption.** Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007. [doi:10.6028/NIST.SP.800-38D](https://doi.org/10.6028/NIST.SP.800-38D). The GCM specification for the encrypted record layer.
 - **FROST protocol comparison.** D. Connolly, C. Komlo, I. Goldberg, C. A. Wood. The Flexible Round-Optimized Schnorr Threshold (FROST) Protocol for Two-Round Schnorr Signatures. RFC 9591, RFC Editor, 2024. [doi:10.17487/RFC9591](https://doi.org/10.17487/RFC9591). The separate threshold-signature specification referenced by the lab’s protocol comparison.
 - **Visual secret sharing.** Moni Naor, Adi Shamir. Visual cryptography. Advances in Cryptology — EUROCRYPT ’94, LNCS 950, pp. 1–12, 1995. [doi:10.1007/BFb0053419](https://doi.org/10.1007/BFb0053419). The original Naor–Shamir construction supplies the model for the separate binary 2-of-2 transparency exhibit: pixel expansion, stacking and contrast. Its visual shares are distinct from the polynomial shares used elsewhere on this page.
@@ -94,3 +91,15 @@ npm run dev
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `demos/shamir-gate/src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](demos/shamir-gate/docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [VSS Gate](https://systemslibrarian.github.io/crypto-lab-vss-gate/)
+- [FROST Threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/)
+- [Threshold Decrypt](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/)
+- [Silent Tally](https://systemslibrarian.github.io/crypto-lab-silent-tally/)
+- [Threshold ML-DSA](https://systemslibrarian.github.io/crypto-lab-threshold-mldsa/)
+
+<!-- END GENERATED RELATED DEMOS -->

@@ -82,6 +82,57 @@
       "editionNote": "EUROCRYPT 1994 proceedings published in 1995; the later online archive date does not change the proceedings year.",
       "catalogRowAtCheck": 42368,
       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "doi": "10.1007/3-540-47721-7_20",
+      "title": "How to Share a Secret with Cheaters",
+      "authors": [
+        "Martin Tompa",
+        "Heather Woll"
+      ],
+      "year": 1987,
+      "venue": "Advances in Cryptology — CRYPTO ’86",
+      "publisher": "Springer",
+      "pages": "261–265",
+      "catalogId": "CL14688",
+      "citation": "Martin Tompa, Heather Woll. How to share a secret with cheaters. Advances in Cryptology — CRYPTO ’86, LNCS 263, pp. 261–265, 1987.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-47721-7_20",
+      "editionNote": "OpenAlex dates the Springer online edition 2007; the CRYPTO ’86 proceedings appeared in 1987. The catalog row gives no year or authors; its title matches OpenAlex.",
+      "abstractNote": "OpenAlex holds no abstract for this paper. The note rests on its title and on what this lab's Challenge says about the holder of the last share."
+    },
+    {
+      "doi": "10.1109/SFCS.1987.4",
+      "title": "A practical scheme for non-interactive verifiable secret sharing",
+      "authors": [
+        "Paul Feldman"
+      ],
+      "year": 1987,
+      "venue": "28th Annual Symposium on Foundations of Computer Science (SFCS 1987)",
+      "publisher": "IEEE",
+      "pages": "427–438",
+      "catalogId": "CL18417",
+      "citation": "Paul Feldman. A practical scheme for non-interactive verifiable secret sharing. 28th Annual Symposium on Foundations of Computer Science (FOCS), IEEE, 1987, pp. 427–438.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/SFCS.1987.4"
+    },
+    {
+      "doi": "10.1145/358746.358762",
+      "title": "On sharing secrets and Reed-Solomon codes",
+      "authors": [
+        "Robert J. McEliece",
+        "Dilip V. Sarwate"
+      ],
+      "year": 1981,
+      "venue": "Communications of the ACM",
+      "publisher": "Association for Computing Machinery (ACM)",
+      "volume": "24",
+      "issue": "9",
+      "pages": "583–584",
+      "catalogId": "CL19004",
+      "citation": "Robert J. McEliece, Dilip V. Sarwate. On sharing secrets and Reed-Solomon codes. Communications of the ACM 24(9), 1981, pp. 583–584.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/358746.358762"
     }
   ],
   "catalogSelection": {
@@ -119,6 +170,24 @@
         "catalogReviewStatusAtCheck": "Not reviewed",
         "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
         "selectionReason": "Original visual-sharing construction directly implemented in the separate visual exhibit."
+      },
+      {
+        "doi": "10.1007/3-540-47721-7_20",
+        "catalogId": "CL14688",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog and OpenAlex on 2026-12-23.",
+        "selectionReason": "Cheating at reconstruction in plain Shamir sharing, behind the Challenge's first exercise."
+      },
+      {
+        "doi": "10.1109/SFCS.1987.4",
+        "catalogId": "CL18417",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog and OpenAlex on 2026-12-23.",
+        "selectionReason": "Verifiable secret sharing, the check the Lesson's last step says plain Shamir lacks."
+      },
+      {
+        "doi": "10.1145/358746.358762",
+        "catalogId": "CL19004",
+        "identityStatus": "Exact DOI and title matched against the current Master Catalog and OpenAlex on 2026-12-23.",
+        "selectionReason": "The Reed-Solomon view of Shamir shares, read with the Failure Lab's corrupted share."
       }
     ]
   },

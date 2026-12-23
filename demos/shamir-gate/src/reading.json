@@ -8,6 +8,30 @@
     "note": "Original publication of the threshold sharing construction used in the lab."
   },
   {
+    "label": "Cheating shareholders",
+    "citation": "Martin Tompa, Heather Woll. How to share a secret with cheaters. Advances in Cryptology — CRYPTO ’86, LNCS 263, pp. 261–265, 1987.",
+    "doi": "10.1007/3-540-47721-7_20",
+    "catalogId": "CL14688",
+    "checkedUtc": "2026-12-23",
+    "note": "The classic paper on secret sharing when some shareholders cheat. Read it next to the Challenge’s first exercise, which shows that whoever holds the last share can make the result any secret, because plain shares carry no check of where they came from."
+  },
+  {
+    "label": "Verifiable secret sharing",
+    "citation": "Paul Feldman. A practical scheme for non-interactive verifiable secret sharing. 28th Annual Symposium on Foundations of Computer Science (FOCS), IEEE, 1987, pp. 427–438.",
+    "doi": "10.1109/SFCS.1987.4",
+    "catalogId": "CL18417",
+    "checkedUtc": "2026-12-23",
+    "note": "An efficient non-interactive protocol for verifiable secret sharing (VSS), the check that the Lesson’s last step says plain Shamir lacks: it cannot detect a bad dealer or verify that a share is valid."
+  },
+  {
+    "label": "Shamir shares as Reed-Solomon codes",
+    "citation": "Robert J. McEliece, Dilip V. Sarwate. On sharing secrets and Reed-Solomon codes. Communications of the ACM 24(9), 1981, pp. 583–584.",
+    "doi": "10.1145/358746.358762",
+    "catalogId": "CL19004",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that Shamir’s scheme is closely related to Reed-Solomon codes, whose decoding algorithms extend and generalize it. Read it after the Failure Lab’s one corrupted digit, where t shares reconstruct a wrong secret without any warning."
+  },
+  {
     "label": "GCM authenticated encryption",
     "citation": "Morris J. Dworkin. Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC. NIST SP 800-38D, 2007.",
     "doi": "10.6028/NIST.SP.800-38D",
