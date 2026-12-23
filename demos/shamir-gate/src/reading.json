@@ -13,7 +13,7 @@
     "doi": "10.1007/3-540-47721-7_20",
     "catalogId": "CL14688",
     "checkedUtc": "2026-12-23",
-    "note": "The classic paper on secret sharing when some shareholders cheat. Read it next to the Challenge’s first exercise, which shows that whoever holds the last share can make the result any secret, because plain shares carry no check of where they came from."
+    "note": "On sharing a secret when some of the shareholders cheat, as its title says. Read it next to the Challenge’s first exercise, which shows that whoever holds the last share can make the result any secret, because plain shares carry no check of where they came from."
   },
   {
     "label": "Verifiable secret sharing",
