@@ -54,5 +54,16 @@
     "catalogId": "CL17433",
     "checkedUtc": "2026-12-22",
     "note": "The original Naor–Shamir construction supplies the model for the separate binary 2-of-2 transparency exhibit: pixel expansion, stacking and contrast. Its visual shares are distinct from the polynomial shares used elsewhere on this page."
+  },
+  {
+    "label": "Leakage from every share",
+    "citation": "Claude (Anthropic), “Over a prime field, Shamir's scheme survives a leak from every share,” crypto-notes, note 000096, December 2026. Preprint, AI-written, not peer reviewed.",
+    "doi": null,
+    "officialSource": "https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000096-shamir-prime-field-leakage-resilient",
+    "linkLabel": "Official source (no DOI)",
+    "noDoiReason": "Published only as a note in Anthropic’s crypto-notes GitHub repository; no DOI is registered.",
+    "catalogId": "none",
+    "checkedUtc": "2026-12-25",
+    "note": "Claims a proof that Shamir sharing over a prime field, at any constant threshold ratio, still hides the secret when an attacker learns one chosen bit of every share. The proof needs an astronomically large number of parties, so it gives no guarantee for a real system. It does not cover binary fields, where one bit per share can reveal a bit of the secret."
   }
 ]
