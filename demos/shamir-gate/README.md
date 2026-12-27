@@ -155,7 +155,7 @@ Appendices C.1, C.1.1 and C.2; Shamir, *How to Share a Secret*, 1979.
 ## Build & Verify
 
 ```bash
-npm test                          # 10 Python kit tests, then 86 unit tests in 7 files (10 for the Challenge)
+npm test                          # 17 Python kit tests, then 86 unit tests in 7 files (10 for the Challenge)
 npm run test:challenge-mutations  # 54 deliberate mistakes in the Challenge game, each caught by its named test
 npm run test:mutations            # 14 visual-sharing mutations, each killed by a named test
 npm run build                     # reading check, publish-request check, typecheck, production build
